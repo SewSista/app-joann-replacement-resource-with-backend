@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -18,6 +20,9 @@ public class Category {
     @NotBlank(message="Category type is required.")
     @Size(min=2, max=60, message="Store name must be 2-60 characters long.")
     private String category;
+
+    @ManyToMany(mappedBy = "category")
+    private final List<Store> stores = new ArrayList<>();
 
     public Category() {};
 
