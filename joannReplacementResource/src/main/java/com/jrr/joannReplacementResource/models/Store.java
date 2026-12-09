@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
+@Table(name = "stores")
 public class Store {
 
     @Id
@@ -14,12 +15,12 @@ public class Store {
     private String name;
     private String website;
     private String email;
-    private int phone;
+    private String phone;
     private String address;
 
     public Store() {};
 
-    public Store(String name, String website, String email, int phone, String address) {
+    public Store(String name, String website, String email, String phone, String address) {
         this.name = name;
         this.website = website;
         this.email = email;
@@ -55,11 +56,11 @@ public class Store {
         this.email = email;
     }
 
-    public int getPhone() {
+    public String getPhone() {
         return phone;
     }
 
-    public void setPhone(int phone) {
+    public void setPhone(String phone) {
         this.phone = phone;
     }
 
@@ -77,6 +78,7 @@ public class Store {
                 "name='" + name + '\'' +
                 ", website='" + website + '\'' +
                 ", email='" + email + '\'' +
+                ", phone='" + phone + '\'' +
                 ", address='" + address + '\'' +
                 '}';
     }

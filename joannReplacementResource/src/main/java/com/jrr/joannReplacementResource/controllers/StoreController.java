@@ -3,7 +3,12 @@ package com.jrr.joannReplacementResource.controllers;
 import com.jrr.joannReplacementResource.models.Store;
 import com.jrr.joannReplacementResource.repositories.StoreRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.List;
 
@@ -16,20 +21,38 @@ public class StoreController {
     StoreRepository storeRepository;
 
     @GetMapping("")
-    public List<?> getAllStores() {
-        return storeRepository.findAll();
+    public ResponseEntity<?> getAllStores() {
+        List<Store> allStores = storeRepository.findAll();
+        return new ResponseEntity<>(allStores, HttpStatus.OK);
     }
 
-    @GetMapping("/details/{storeId}")
-    public Store getStoreById(@PathVariable int storeId) {
-        return storeRepository.findById(storeId).orElse(null);
+    @GetMapping(value="/details/{storeId}", produces=MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> getStoreById(@PathVariable int storeId) throws NoResourceFoundException {
+        Store store = storeRepository.findById(storeId).orElse(null);
+        if (store == null) {
+            String path = "/api/stores/details/" + storeId;
+            throw new NoResourceFoundException(HttpMethod.GET, "/api/stores", "/details/" + storeId); //custom handler
+        } else {
+            return new ResponseEntity<>(store, HttpStatus.OK);
+        }
     }
 
-    @PostMapping("/add")
-    public String addNewStore(@RequestParam String name, String website, String email, int phone, String address) {
-        Store newStore = new Store(name, website, email, phone, address);
-        storeRepository.save(newStore);
-        return "Store added: " + newStore;
+    @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> addNewStore(@RequestBody Store store) {
+        storeRepository.save(store);
+        return new ResponseEntity<>(store, HttpStatus.CREATED);
+    }
+
+    @DeleteMapping (value="/delete/{storeId}")
+    public ResponseEntity<?> deleteStore(@PathVariable int storeId) throws NoResourceFoundException {
+        Store store = storeRepository.findById(storeId).orElse(null);
+        if (store == null) {
+            String path = "/api/stores/delete/" + storeId;
+            throw new NoResourceFoundException(HttpMethod.DELETE, "/api/stores", "/delete/" + storeId); //custom handler
+        } else {
+            storeRepository.deleteById(storeId);
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
     }
 
 }
