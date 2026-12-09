@@ -1,5 +1,7 @@
 package com.jrr.joannReplacementResource.models;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 import java.util.Objects;
 
@@ -12,6 +14,8 @@ public class Store {
     private int id;
 
     @Column
+    @NotBlank(message="Store name is required.")
+    @Size(min=2, max=80, message="Store name must be 2-80 characters long.")
     private String name;
     private String website;
     private String email;

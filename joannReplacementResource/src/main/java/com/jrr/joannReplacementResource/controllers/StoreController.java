@@ -2,6 +2,7 @@ package com.jrr.joannReplacementResource.controllers;
 
 import com.jrr.joannReplacementResource.models.Store;
 import com.jrr.joannReplacementResource.repositories.StoreRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -38,7 +39,7 @@ public class StoreController {
     }
 
     @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewStore(@RequestBody Store store) {
+    public ResponseEntity<?> addNewStore(@Valid @RequestBody Store store) {
         storeRepository.save(store);
         return new ResponseEntity<>(store, HttpStatus.CREATED);
     }
