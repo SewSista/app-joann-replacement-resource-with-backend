@@ -18,8 +18,6 @@ public class Category {
     private int id;
 
     @Column
-    @NotBlank(message="Category type is required.")
-    @Size(min=2, max=60, message="Store name must be 2-60 characters long.")
     private String category;
 
     @ManyToMany(mappedBy = "category")

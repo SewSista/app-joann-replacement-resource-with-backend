@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -44,10 +45,34 @@ public class StoreController {
         }
     }
 
-    @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> addNewStore(@Valid @RequestBody StoreDTO storeData) {
-        List<Category> category = categoryRepository.findAllById(storeData.getCategoryIds().orElse(null);
-        Store store = new Store(storeData.getName(), storeData.getWebsite(), storeData.getEmail(), storeData.getPhone(), storeData.getAddress(), category);
+
+        List<Category> categories = new ArrayList<>();
+        for (int categoryId: storeData.getCategoryIds()) {
+            Category category = categoryRepository.findById(categoryId).orElse(null);
+            if (category != null) {
+                categories.add(category);
+            }
+        }
+
+        Store store = new Store(storeData.getName(), storeData.getWebsite(), storeData.getEmail(), storeData.getPhone(), storeData.getAddress(), categories);
+        storeRepository.save(store);
+        return new ResponseEntity<>(store, HttpStatus.CREATED);
+    }
+
+    @PutMapping(value="/update", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> updateNewStore(@Valid @RequestBody StoreDTO storeData) {
+
+        List<Category> categories = new ArrayList<>();
+        for (int categoryId: storeData.getCategoryIds()) {
+            Category category = categoryRepository.findById(categoryId).orElse(null);
+            if (category != null) {
+                categories.add(category);
+            }
+        }
+
+        Store store = new Store(storeData.getName(), storeData.getWebsite(), storeData.getEmail(), storeData.getPhone(), storeData.getAddress(), categories);
         storeRepository.save(store);
         return new ResponseEntity<>(store, HttpStatus.CREATED);
     }
