@@ -2,7 +2,7 @@ package com.jrr.joannReplacementResource.models;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
-
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -22,16 +22,17 @@ public class Store {
 
     @OneToMany
     @JsonManagedReference
-    private Category category;
+    private List<Category> category;
 
     public Store() {};
 
-    public Store(String name, String website, String email, String phone, String address) {
+    public Store(String name, String website, String email, String phone, String address, List<Category> category) {
         this.name = name;
         this.website = website;
         this.email = email;
         this.phone = phone;
         this.address = address;
+        this.category = category;
     }
 
     public int getId() {
@@ -76,6 +77,14 @@ public class Store {
 
     public void setAddress(String address) {
         this.address = address;
+    }
+
+    public List<Category> getCategory() {
+        return category;
+    }
+
+    public void setCategory(List<Category> category) {
+        this.category = category;
     }
 
     @Override

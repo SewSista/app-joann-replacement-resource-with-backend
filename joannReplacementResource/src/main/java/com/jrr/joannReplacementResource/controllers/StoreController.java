@@ -1,6 +1,9 @@
 package com.jrr.joannReplacementResource.controllers;
 
+import com.jrr.joannReplacementResource.dto.StoreDTO;
+import com.jrr.joannReplacementResource.models.Category;
 import com.jrr.joannReplacementResource.models.Store;
+import com.jrr.joannReplacementResource.repositories.CategoryRepository;
 import com.jrr.joannReplacementResource.repositories.StoreRepository;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +24,9 @@ public class StoreController {
     @Autowired
     StoreRepository storeRepository;
 
+    @Autowired
+    CategoryRepository categoryRepository;
+
     @GetMapping("")
     public ResponseEntity<?> getAllStores() {
         List<Store> allStores = storeRepository.findAll();
@@ -39,7 +45,9 @@ public class StoreController {
     }
 
     @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewStore(@Valid @RequestBody Store store) {
+    public ResponseEntity<?> addNewStore(@Valid @RequestBody StoreDTO storeData) {
+        List<Category> category = categoryRepository.findAllById(storeData.getCategoryIds().orElse(null);
+        Store store = new Store(storeData.getName(), storeData.getWebsite(), storeData.getEmail(), storeData.getPhone(), storeData.getAddress(), category);
         storeRepository.save(store);
         return new ResponseEntity<>(store, HttpStatus.CREATED);
     }

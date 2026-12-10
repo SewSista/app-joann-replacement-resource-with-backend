@@ -1,5 +1,6 @@
 package com.jrr.joannReplacementResource.models;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -22,6 +23,7 @@ public class Category {
     private String category;
 
     @ManyToMany(mappedBy = "category")
+    @JsonBackReference
     private final List<Store> stores = new ArrayList<>();
 
     public Category() {};
