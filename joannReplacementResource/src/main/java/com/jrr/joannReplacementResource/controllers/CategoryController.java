@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -46,11 +47,17 @@ public class CategoryController {
         return new ResponseEntity<>(category, HttpStatus.CREATED);
     }
 
-    @PutMapping(value="/update", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> updateNewCategory(@Valid @RequestBody CategoryDTO categoryData) {
-        Category category = new Category(categoryData.getCategory());
-        categoryRepository.save(category);
-        return new ResponseEntity<>(category, HttpStatus.CREATED);
+    @PutMapping(value="/update/{storeId}", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> updateCategory(@PathVariable int categoryId, @Valid @RequestBody CategoryDTO categoryData) {
+
+        return categoryRepository.findById(categoryId)
+            .map(category -> {
+               category.setCategory(categoryData.getCategory());
+               Category saved = categoryRepository.save(category);
+               return ResponseEntity.ok(category);
+            })
+            .orElse(ResponseEntity.notFound().build());
+
     }
 
     @DeleteMapping (value="/delete/{categoryId}")

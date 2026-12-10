@@ -61,20 +61,29 @@ public class StoreController {
         return new ResponseEntity<>(store, HttpStatus.CREATED);
     }
 
-    @PutMapping(value="/update", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> updateNewStore(@Valid @RequestBody StoreDTO storeData) {
+    @PutMapping(value="/update/{storeId}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> updateStore(@PathVariable int storeId, @Valid @RequestBody StoreDTO storeData) {
 
-        List<Category> category = new ArrayList<>();
-        for (int categoryId: storeData.getCategoryId()) {
-            Category categories = categoryRepository.findById(categoryId).orElse(null);
-            if (category != null) {
+        return storeRepository.findById(storeId)
+            .map(store -> {
+                List<Category> category = new ArrayList<>();
+                for (int categoryId: storeData.getCategoryId()) {
+                Category categories = categoryRepository.findById(categoryId).orElse(null);
+                if (categories != null) {
                 category.add(categories);
+                 }
             }
-        }
+            store.setName(storeData.getName());
+            store.setWebsite(storeData.getWebsite());
+            store.setEmail(storeData.getEmail());
+            store.setPhone(storeData.getPhone());
+            store.setAddress(storeData.getAddress());
+            store.setCategories(category);
 
-        Store store = new Store(storeData.getName(), storeData.getWebsite(), storeData.getEmail(), storeData.getPhone(), storeData.getAddress(), category);
-        storeRepository.save(store);
-        return new ResponseEntity<>(store, HttpStatus.CREATED);
+            storeRepository.save(store);
+            return ResponseEntity.ok(store);
+        })
+        .orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping (value="/delete/{storeId}")
