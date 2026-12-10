@@ -48,15 +48,15 @@ public class StoreController {
     @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> addNewStore(@Valid @RequestBody StoreDTO storeData) {
 
-        List<Category> categories = new ArrayList<>();
-        for (int categoryId: storeData.getCategoryIds()) {
-            Category category = categoryRepository.findById(categoryId).orElse(null);
+        List<Category> category = new ArrayList<>();                                                 //loop to iterate through categories to pull into store listings
+        for (int categoryId: storeData.getCategoryId()) {
+            Category categories = categoryRepository.findById(categoryId).orElse(null);
             if (category != null) {
-                categories.add(category);
+                category.add(categories);
             }
         }
 
-        Store store = new Store(storeData.getName(), storeData.getWebsite(), storeData.getEmail(), storeData.getPhone(), storeData.getAddress(), categories);
+        Store store = new Store(storeData.getName(), storeData.getWebsite(), storeData.getEmail(), storeData.getPhone(), storeData.getAddress(), category);
         storeRepository.save(store);
         return new ResponseEntity<>(store, HttpStatus.CREATED);
     }
@@ -64,15 +64,15 @@ public class StoreController {
     @PutMapping(value="/update", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> updateNewStore(@Valid @RequestBody StoreDTO storeData) {
 
-        List<Category> categories = new ArrayList<>();
-        for (int categoryId: storeData.getCategoryIds()) {
-            Category category = categoryRepository.findById(categoryId).orElse(null);
+        List<Category> category = new ArrayList<>();
+        for (int categoryId: storeData.getCategoryId()) {
+            Category categories = categoryRepository.findById(categoryId).orElse(null);
             if (category != null) {
-                categories.add(category);
+                category.add(categories);
             }
         }
 
-        Store store = new Store(storeData.getName(), storeData.getWebsite(), storeData.getEmail(), storeData.getPhone(), storeData.getAddress(), categories);
+        Store store = new Store(storeData.getName(), storeData.getWebsite(), storeData.getEmail(), storeData.getPhone(), storeData.getAddress(), category);
         storeRepository.save(store);
         return new ResponseEntity<>(store, HttpStatus.CREATED);
     }

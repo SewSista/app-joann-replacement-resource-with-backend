@@ -12,15 +12,15 @@ public class StoreDTO {
     String email;
     String phone;
     String address;
-    int[] categoryIds;
+    int[] categoryId;
 
-    public StoreDTO(String name, String website, String email, String phone, String address, int[] categoryIds) {
+    public StoreDTO(String name, String website, String email, String phone, String address, int[] categoryId) {
         this.name = name;
         this.website = website;
         this.email = email;
         this.phone = phone;
         this.address = address;
-        this.categoryIds = categoryIds;
+        this.categoryId = categoryId;
     }
 
     public String getName() {
@@ -63,11 +63,11 @@ public class StoreDTO {
         this.address = address;
     }
 
-    public int[] getCategoryIds() {
-        return categoryIds;
+    public int[] getCategoryId() {
+        return categoryId;
     }
 
-    public void setCategoryIds(int[] categoryIds) {
-        this.categoryIds = categoryIds;
+    public void setCategoryId(int[] categoryId) {
+        this.categoryId = categoryId;
     }
 }

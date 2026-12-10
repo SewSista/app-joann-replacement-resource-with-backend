@@ -1,5 +1,6 @@
 package com.jrr.joannReplacementResource.controllers;
 
+import com.jrr.joannReplacementResource.dto.CategoryDTO;
 import com.jrr.joannReplacementResource.models.Category;
 import com.jrr.joannReplacementResource.repositories.CategoryRepository;
 import jakarta.validation.Valid;
@@ -39,7 +40,15 @@ public class CategoryController {
     }
 
     @PostMapping(value="/add", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> addNewCategory(@Valid @RequestBody Category category) {
+    public ResponseEntity<?> addNewCategory(@Valid @RequestBody CategoryDTO categoryData) {
+        Category category = new Category(categoryData.getCategory());
+        categoryRepository.save(category);
+        return new ResponseEntity<>(category, HttpStatus.CREATED);
+    }
+
+    @PutMapping(value="/update", consumes = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> updateNewCategory(@Valid @RequestBody CategoryDTO categoryData) {
+        Category category = new Category(categoryData.getCategory());
         categoryRepository.save(category);
         return new ResponseEntity<>(category, HttpStatus.CREATED);
     }

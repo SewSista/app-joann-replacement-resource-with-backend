@@ -2,6 +2,7 @@ package com.jrr.joannReplacementResource.models;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -20,9 +21,12 @@ public class Store {
     private String phone;
     private String address;
 
-    @OneToMany
+    @ManyToMany
+    @JoinTable(name = "store_categories",
+        joinColumns = @JoinColumn(name = "store_id"),
+        inverseJoinColumns = @JoinColumn(name = "category_id"))
     @JsonManagedReference
-    private List<Category> category;
+    private List<Category> category = new ArrayList<>();
 
     public Store() {};
 
@@ -83,7 +87,7 @@ public class Store {
         return category;
     }
 
-    public void setCategory(List<Category> category) {
+    public void setCategories(List<Category> category) {
         this.category = category;
     }
 
